@@ -91,7 +91,7 @@ After the the relevant data structures have been allocated, the network snapshot
 ### Loading Network Data
 
 After the `NetData` and `Network` chare arrays have been initialized, they return control to `Main::InitSim()`, which acts as a coordination point before the next stage of the initialization phase occurs.
-Here, the data structures have been allocated, and data from NetData` is loaded into `Network`.
+Here, the data structures have been allocated, and data from `NetData` is loaded into `Network`.
 
 The process of moving network data from `NetData` to `Network` proceeds as:
 * `Main::InitSim()` - sends a reference to the `NetData` chare array to the `Network` chare array so that it may request network data
@@ -137,7 +137,7 @@ STACS periodically saves snapshots of the network data during simulation such th
 
 The checkpointing process proceeds as follows:
 * `Network::CheckNetwork()` - moves control out of the main simulation loop to perform checkpointing
-  * `Network::BuildPart()` - builds an mPart message, which contains all the necessary information for serialization of a network partition
+  * `Network::BuildPart()` - builds an `mPart` message, which contains all the necessary information for serialization of a network partition
   * The network partition information is sent to `NetData`, and control is returned back to the main simulation loop
 * `NetData::CheckNetwork(mPart *msg)` - receives network part data from `Network`
  * `NetData::WriteCSR()` - serializes the network data onto disk
@@ -188,7 +188,7 @@ The recording process proceeds as follows:
 
 ### Halting
 
-After network data and records have been successfully written, control is returned to `Main::FiniSim()` which exits `STACS`.
+After network data and records have been successfully written, control is returned to `Main::FiniSim()` which exits STACS.
 
 # Interface
 
@@ -215,7 +215,7 @@ During initialization, additions to the programmatic flow are as follows:
 ### Simulation
 
 During the simulation, additions to the programmatic flow are as follows:
-* RPC messages may be sent to the simulation on the `/stacs/rpc` port
+* RPC messages may be sent to the simulation on the `/stacs/rpc` port (see: [[External Control|Programmatic-Flow#external-control]])
   * `RPCReader::read(yarp::os::ConnectionReader &connection)` receives any RPC messages through YARP
   * `RPCReader::BuildRPCMsg(idx_t command, yarp::os::Bottle message)` builds an mRPC message, which then can be sent through Charm++
   * `Network::RPCMsg(mRPC *msg)` receives mRPC messages and processes them accordingly on the neural network
@@ -254,7 +254,7 @@ Each pulse in a stimulation command is parameterized as:
 * Offset - time in ms from the time when a stimulation command is given that the pulse starts
 * Amplitude - amplitude (unitless) of the pulse that will be received by the targeted network
 models
-* Duration - time in ms from the time when the pulse starts that the pulse is active
+* Duration - time in _ms_ from the time when the pulse starts that the pulse is active
 
 ## Streams
 
